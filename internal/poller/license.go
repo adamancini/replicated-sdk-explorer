@@ -1,0 +1,24 @@
+package poller
+
+import (
+	"github.com/adamancini/license-reader/internal/client"
+	"github.com/adamancini/license-reader/internal/logger"
+)
+
+// LicensePoller polls license-related API endpoints
+type LicensePoller struct {
+	*Base
+}
+
+// NewLicensePoller creates a new license API poller
+func NewLicensePoller(c *client.Client, l *logger.Logger) *LicensePoller {
+	return &LicensePoller{
+		Base: NewBase(c, l),
+	}
+}
+
+// PollOnce queries all license API endpoints once
+func (lp *LicensePoller) PollOnce() {
+	lp.FetchAPI("license/info", "license", "/api/v1/license/info")
+	lp.FetchAPI("license/fields", "license", "/api/v1/license/fields")
+}
