@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // Base provides common functionality for all pollers

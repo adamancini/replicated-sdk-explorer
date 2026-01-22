@@ -33,7 +33,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: explorer
-        image: license-reader:latest
+        image: replicated-sdk-explorer:latest
         imagePullPolicy: Always
         securityContext:
           allowPrivilegeEscalation: false

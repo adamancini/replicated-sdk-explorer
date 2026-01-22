@@ -1,8 +1,8 @@
 package poller
 
 import (
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // IntegrationPoller polls integration-related API endpoints

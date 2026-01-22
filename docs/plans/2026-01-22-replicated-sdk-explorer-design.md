@@ -177,7 +177,7 @@ WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o license-reader ./cmd/license-reader
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 ```
 
 **Runtime Stage:**
@@ -187,9 +187,9 @@ RUN apk --no-cache add ca-certificates && \
     addgroup -g 65532 nonroot && \
     adduser -u 65532 -G nonroot -s /bin/false -D nonroot
 WORKDIR /app
-COPY --from=builder /build/license-reader .
+COPY --from=builder /build/replicated-sdk-explorer .
 USER 65532:65532
-ENTRYPOINT ["/app/license-reader"]
+ENTRYPOINT ["/app/replicated-sdk-explorer"]
 ```
 
 ### Security Features
@@ -219,7 +219,7 @@ spec:
       type: RuntimeDefault
   containers:
   - name: explorer
-    image: license-reader:latest
+    image: replicated-sdk-explorer:latest
     securityContext:
       allowPrivilegeEscalation: false
       readOnlyRootFilesystem: true
@@ -250,9 +250,9 @@ spec:
 ## Project Structure
 
 ```
-license-reader/
+replicated-sdk-explorer/
 ├── cmd/
-│   └── license-reader/
+│   └── replicated-sdk-explorer/
 │       └── main.go              # Entry point, flag parsing, goroutine orchestration
 ├── internal/
 │   ├── config/
@@ -280,14 +280,14 @@ license-reader/
 
 ```bash
 # Run against local SDK instance
-go run cmd/license-reader/main.go \
+go run cmd/replicated-sdk-explorer/main.go \
   --sdk-host=localhost:3000 \
   --app-interval=10s \
   --license-interval=30s \
   --integration-interval=15s
 
 # Test with selective APIs
-go run cmd/license-reader/main.go \
+go run cmd/replicated-sdk-explorer/main.go \
   --sdk-host=localhost:3000 \
   --enable-app-apis=false \
   --enable-license-apis=false \
@@ -298,16 +298,16 @@ go run cmd/license-reader/main.go \
 
 ```bash
 # Build image
-docker build -t license-reader:latest .
+docker build -t replicated-sdk-explorer:latest .
 
 # Run with environment variables
 docker run --rm \
   -e REPLICATED_SDK_HOST=replicated:3000 \
   -e APP_INTERVAL=30s \
-  license-reader:latest
+  replicated-sdk-explorer:latest
 
 # Run with flags (override entrypoint)
-docker run --rm license-reader:latest \
+docker run --rm replicated-sdk-explorer:latest \
   --sdk-host=replicated:3000 \
   --app-interval=10s
 ```
@@ -354,7 +354,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: explorer
-        image: license-reader:latest
+        image: replicated-sdk-explorer:latest
         imagePullPolicy: Always
         securityContext:
           allowPrivilegeEscalation: false

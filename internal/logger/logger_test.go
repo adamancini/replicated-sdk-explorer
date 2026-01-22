@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 func TestLogSuccess(t *testing.T) {

@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func TestAppPoller_PollOnce(t *testing.T) {

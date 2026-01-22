@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 // Client wraps an HTTP client with SDK-specific configuration

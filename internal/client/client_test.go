@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 func TestNewClient_HTTPScheme(t *testing.T) {

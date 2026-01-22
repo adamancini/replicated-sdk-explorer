@@ -11,7 +11,7 @@ COPY go.mod ./
 COPY . .
 
 # Build static binary
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o license-reader ./cmd/license-reader
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 
 # Runtime stage
 FROM alpine:3.19
@@ -24,10 +24,10 @@ RUN apk --no-cache add ca-certificates && \
 WORKDIR /app
 
 # Copy binary from builder
-COPY --from=builder /build/license-reader .
+COPY --from=builder /build/replicated-sdk-explorer .
 
 # Run as nonroot user
 USER 65532:65532
 
 # Set entrypoint
-ENTRYPOINT ["/app/license-reader"]
+ENTRYPOINT ["/app/replicated-sdk-explorer"]

@@ -25,13 +25,13 @@ This tool helps developers understand what data the Replicated SDK provides by:
 
 ```bash
 # Build
-go build -o license-reader ./cmd/license-reader
+go build -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 
 # Run against local SDK
-./license-reader --sdk-host=localhost:3000
+./replicated-sdk-explorer --sdk-host=localhost:3000
 
 # Run with custom intervals
-./license-reader \
+./replicated-sdk-explorer \
   --sdk-host=localhost:3000 \
   --app-interval=10s \
   --license-interval=1m \
@@ -42,12 +42,12 @@ go build -o license-reader ./cmd/license-reader
 
 ```bash
 # Build image
-docker build -t license-reader:latest .
+docker build -t replicated-sdk-explorer:latest .
 
 # Run with environment variables
 docker run --rm \
   -e REPLICATED_SDK_HOST=replicated:3000 \
-  license-reader:latest
+  replicated-sdk-explorer:latest
 ```
 
 ### Kubernetes
@@ -162,8 +162,8 @@ go test ./... -v
 ### Project Structure
 
 ```
-license-reader/
-├── cmd/license-reader/       # Main entry point
+replicated-sdk-explorer/
+├── cmd/replicated-sdk-explorer/       # Main entry point
 ├── internal/
 │   ├── config/              # Configuration parsing
 │   ├── client/              # HTTP client with TLS

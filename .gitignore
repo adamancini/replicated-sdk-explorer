@@ -15,4 +15,4 @@ go.work
 go.work.sum
 
 # Binary output
-license-reader
+replicated-sdk-explorer

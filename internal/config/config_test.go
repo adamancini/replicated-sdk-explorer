@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 func TestParseConfig_RequiredSDKHost(t *testing.T) {

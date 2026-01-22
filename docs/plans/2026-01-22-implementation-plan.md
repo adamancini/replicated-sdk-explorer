@@ -29,7 +29,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 func TestParseConfig_RequiredSDKHost(t *testing.T) {
@@ -115,7 +115,7 @@ func TestParseConfig_FlagOverridesEnv(t *testing.T) {
 **Step 2: Run test to verify it fails**
 
 ```bash
-cd /Users/ada/go/src/github.com/adamancini/license-reader/.worktrees/implement-sdk-explorer
+cd /Users/ada/go/src/github.com/adamancini/replicated-sdk-explorer/.worktrees/implement-sdk-explorer
 go test ./internal/config/... -v
 ```
 
@@ -271,7 +271,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 func TestLogSuccess(t *testing.T) {
@@ -489,8 +489,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 func TestNewClient_HTTPScheme(t *testing.T) {
@@ -583,7 +583,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/adamancini/license-reader/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
 )
 
 // Client wraps an HTTP client with SDK-specific configuration
@@ -696,10 +696,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func TestFetchAPI_Success(t *testing.T) {
@@ -823,8 +823,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // Base provides common functionality for all pollers
@@ -935,10 +935,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func TestAppPoller_PollOnce(t *testing.T) {
@@ -990,8 +990,8 @@ Create `internal/poller/app.go`:
 package poller
 
 import (
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // AppPoller polls app-related API endpoints
@@ -1057,10 +1057,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func TestLicensePoller_PollOnce(t *testing.T) {
@@ -1112,8 +1112,8 @@ Create `internal/poller/license.go`:
 package poller
 
 import (
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // LicensePoller polls license-related API endpoints
@@ -1177,10 +1177,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func TestIntegrationPoller_PollOnce(t *testing.T) {
@@ -1232,8 +1232,8 @@ Create `internal/poller/integration.go`:
 package poller
 
 import (
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
 )
 
 // IntegrationPoller polls integration-related API endpoints
@@ -1279,11 +1279,11 @@ git commit -m "feat(poller): add integration API poller
 ## Task 8: Main Entry Point with Goroutines
 
 **Files:**
-- Create: `cmd/license-reader/main.go`
+- Create: `cmd/replicated-sdk-explorer/main.go`
 
 **Step 1: Write the main.go implementation**
 
-Create `cmd/license-reader/main.go`:
+Create `cmd/replicated-sdk-explorer/main.go`:
 
 ```go
 package main
@@ -1293,10 +1293,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/adamancini/license-reader/internal/client"
-	"github.com/adamancini/license-reader/internal/config"
-	"github.com/adamancini/license-reader/internal/logger"
-	"github.com/adamancini/license-reader/internal/poller"
+	"github.com/adamancini/replicated-sdk-explorer/internal/client"
+	"github.com/adamancini/replicated-sdk-explorer/internal/config"
+	"github.com/adamancini/replicated-sdk-explorer/internal/logger"
+	"github.com/adamancini/replicated-sdk-explorer/internal/poller"
 )
 
 func main() {
@@ -1383,8 +1383,8 @@ func pollIntegration(c *client.Client, l *logger.Logger, interval time.Duration)
 **Step 2: Build and run manual test**
 
 ```bash
-go build -o license-reader ./cmd/license-reader
-./license-reader --help
+go build -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
+./replicated-sdk-explorer --help
 ```
 
 Expected: Usage information printed with all flags
@@ -1392,7 +1392,7 @@ Expected: Usage information printed with all flags
 **Step 3: Test with missing required flag**
 
 ```bash
-./license-reader
+./replicated-sdk-explorer
 ```
 
 Expected: Exit with error "sdk-host is required"
@@ -1400,7 +1400,7 @@ Expected: Exit with error "sdk-host is required"
 **Step 4: Commit**
 
 ```bash
-git add cmd/license-reader/
+git add cmd/replicated-sdk-explorer/
 git commit -m "feat(main): add main entry point with polling goroutines
 
 - Parse configuration from flags and environment
@@ -1436,7 +1436,7 @@ RUN go mod download
 COPY . .
 
 # Build static binary
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o license-reader ./cmd/license-reader
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 
 # Runtime stage
 FROM alpine:3.19
@@ -1449,19 +1449,19 @@ RUN apk --no-cache add ca-certificates && \
 WORKDIR /app
 
 # Copy binary from builder
-COPY --from=builder /build/license-reader .
+COPY --from=builder /build/replicated-sdk-explorer .
 
 # Run as nonroot user
 USER 65532:65532
 
 # Set entrypoint
-ENTRYPOINT ["/app/license-reader"]
+ENTRYPOINT ["/app/replicated-sdk-explorer"]
 ```
 
 **Step 2: Build Docker image**
 
 ```bash
-docker build -t license-reader:latest .
+docker build -t replicated-sdk-explorer:latest .
 ```
 
 Expected: Image builds successfully
@@ -1469,7 +1469,7 @@ Expected: Image builds successfully
 **Step 3: Test Docker image**
 
 ```bash
-docker run --rm license-reader:latest --help
+docker run --rm replicated-sdk-explorer:latest --help
 ```
 
 Expected: Usage information printed
@@ -1525,7 +1525,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: explorer
-        image: license-reader:latest
+        image: replicated-sdk-explorer:latest
         imagePullPolicy: Always
         securityContext:
           allowPrivilegeEscalation: false
@@ -1596,7 +1596,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: explorer
-        image: license-reader:latest
+        image: replicated-sdk-explorer:latest
         imagePullPolicy: Always
         securityContext:
           allowPrivilegeEscalation: false
@@ -1702,13 +1702,13 @@ This tool helps developers understand what data the Replicated SDK provides by:
 
 ```bash
 # Build
-go build -o license-reader ./cmd/license-reader
+go build -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 
 # Run against local SDK
-./license-reader --sdk-host=localhost:3000
+./replicated-sdk-explorer --sdk-host=localhost:3000
 
 # Run with custom intervals
-./license-reader \
+./replicated-sdk-explorer \
   --sdk-host=localhost:3000 \
   --app-interval=10s \
   --license-interval=1m \
@@ -1719,12 +1719,12 @@ go build -o license-reader ./cmd/license-reader
 
 ```bash
 # Build image
-docker build -t license-reader:latest .
+docker build -t replicated-sdk-explorer:latest .
 
 # Run with environment variables
 docker run --rm \
   -e REPLICATED_SDK_HOST=replicated:3000 \
-  license-reader:latest
+  replicated-sdk-explorer:latest
 ```
 
 ### Kubernetes
@@ -1839,8 +1839,8 @@ go test ./... -v
 ### Project Structure
 
 ```
-license-reader/
-├── cmd/license-reader/       # Main entry point
+replicated-sdk-explorer/
+├── cmd/replicated-sdk-explorer/       # Main entry point
 ├── internal/
 │   ├── config/              # Configuration parsing
 │   ├── client/              # HTTP client with TLS
@@ -1914,7 +1914,7 @@ Expected: All tests pass
 **Step 2: Build binary**
 
 ```bash
-go build -o license-reader ./cmd/license-reader
+go build -o replicated-sdk-explorer ./cmd/replicated-sdk-explorer
 ```
 
 Expected: Binary builds successfully
@@ -1922,7 +1922,7 @@ Expected: Binary builds successfully
 **Step 3: Verify help output**
 
 ```bash
-./license-reader --help
+./replicated-sdk-explorer --help
 ```
 
 Expected: Usage information with all flags displayed
@@ -1930,7 +1930,7 @@ Expected: Usage information with all flags displayed
 **Step 4: Build Docker image**
 
 ```bash
-docker build -t license-reader:latest .
+docker build -t replicated-sdk-explorer:latest .
 ```
 
 Expected: Image builds successfully
@@ -1938,7 +1938,7 @@ Expected: Image builds successfully
 **Step 5: Test Docker image help**
 
 ```bash
-docker run --rm license-reader:latest --help
+docker run --rm replicated-sdk-explorer:latest --help
 ```
 
 Expected: Usage information displayed
@@ -2002,9 +2002,9 @@ git push origin v1.0.0
 After completing all tasks, verify:
 
 - [ ] All tests pass: `go test ./... -v`
-- [ ] Binary builds: `go build ./cmd/license-reader`
-- [ ] Docker image builds: `docker build -t license-reader .`
-- [ ] Help output works: `./license-reader --help`
+- [ ] Binary builds: `go build ./cmd/replicated-sdk-explorer`
+- [ ] Docker image builds: `docker build -t replicated-sdk-explorer .`
+- [ ] Help output works: `./replicated-sdk-explorer --help`
 - [ ] README is complete and accurate
 - [ ] Kubernetes manifests validate successfully
 - [ ] All commits follow conventional commit format
