@@ -4,8 +4,8 @@ FROM golang:1.25-alpine AS builder
 WORKDIR /build
 
 # Copy dependency files
-COPY go.mod go.sum ./
-RUN go mod download
+COPY go.mod ./
+# No go.sum needed - project uses only standard library
 
 # Copy source code
 COPY . .
