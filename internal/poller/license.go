@@ -18,7 +18,12 @@ func NewLicensePoller(c *client.Client, l *logger.Logger) *LicensePoller {
 }
 
 // PollOnce queries all license API endpoints once
-func (lp *LicensePoller) PollOnce() {
-	lp.FetchAPI("license/info", "license", "/api/v1/license/info")
-	lp.FetchAPI("license/fields", "license", "/api/v1/license/fields")
+func (lp *LicensePoller) PollOnce() error {
+	if err := lp.FetchAPI("license/info", "license", "/api/v1/license/info"); err != nil {
+		return err
+	}
+	if err := lp.FetchAPI("license/fields", "license", "/api/v1/license/fields"); err != nil {
+		return err
+	}
+	return nil
 }
