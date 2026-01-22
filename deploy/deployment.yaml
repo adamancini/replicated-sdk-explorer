@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: replicated-sdk-explorer
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: replicated-sdk-explorer
+  template:
+    metadata:
+      labels:
+        app: replicated-sdk-explorer
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: explorer
+        image: license-reader:latest
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: REPLICATED_SDK_HOST
+          value: "replicated:3000"
+        - name: REPLICATED_SDK_SCHEME
+          value: "http"
+        - name: APP_INTERVAL
+          value: "30s"
+        - name: LICENSE_INTERVAL
+          value: "5m"
+        - name: INTEGRATION_INTERVAL
+          value: "1m"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+      restartPolicy: Always
